@@ -1,0 +1,106 @@
+{
+  "apiVersion": 1,
+  "id": "jiajing-zhupi",
+  "name": "Jiajing Vermilion",
+  "author": "ninesun666",
+  "version": "1.3.0",
+  "description": "嘉靖批奏折：草纸撒金、宣纸或竹简底纹，墨色正文；创建用朱批，归档为朱印，归档后屏幕中央盖「朕已阅」。Memorial-rescript style with gold-flecked straw paper, vermilion create, seal-stamp archive and a 朕已阅 stamp after archiving.",
+  "options": [
+    {
+      "id": "page",
+      "type": "heading",
+      "label": {
+        "en": "Page",
+        "zh-Hans": "奏本",
+        "zh-Hant": "奏本"
+      }
+    },
+    {
+      "id": "paper",
+      "type": "select",
+      "label": {
+        "en": "Texture",
+        "zh-Hans": "底纹",
+        "zh-Hant": "底紋"
+      },
+      "default": "straw",
+      "choices": [
+        {
+          "value": "straw",
+          "label": {
+            "en": "Gold-flecked straw paper",
+            "zh-Hans": "草纸撒金",
+            "zh-Hant": "草紙灑金"
+          }
+        },
+        {
+          "value": "xuan",
+          "label": {
+            "en": "Rice paper",
+            "zh-Hans": "宣纸",
+            "zh-Hant": "宣紙"
+          }
+        },
+        {
+          "value": "bamboo",
+          "label": {
+            "en": "Bamboo slips",
+            "zh-Hans": "竹简",
+            "zh-Hant": "竹簡"
+          }
+        },
+        {
+          "value": "plain",
+          "label": {
+            "en": "Plain",
+            "zh-Hans": "素纸",
+            "zh-Hant": "素紙"
+          }
+        }
+      ]
+    },
+    {
+      "id": "texture-veil",
+      "type": "slider",
+      "label": {
+        "en": "Bamboo veil (higher is paler)",
+        "zh-Hans": "竹简罩纸浓度（越高越淡）",
+        "zh-Hant": "竹簡罩紙濃度（越高越淡）"
+      },
+      "default": 84,
+      "min": 76,
+      "max": 96,
+      "step": 4,
+      "unit": "%"
+    },
+    {
+      "id": "brush",
+      "type": "heading",
+      "label": {
+        "en": "Brush",
+        "zh-Hans": "笔墨",
+        "zh-Hant": "筆墨"
+      }
+    },
+    {
+      "id": "content-font",
+      "type": "font",
+      "label": {
+        "en": "Memorial script",
+        "zh-Hans": "正文字体",
+        "zh-Hant": "正文字體"
+      },
+      "default": "\"Kaiti SC\", \"STKaiti\", \"KaiTi\", \"BiauKai\", \"Songti SC\", \"STSong\", Georgia"
+    },
+    {
+      "id": "seal-done",
+      "type": "toggle",
+      "label": {
+        "en": "Vermilion seal on done",
+        "zh-Hans": "已完成用朱印",
+        "zh-Hant": "已完成用朱印"
+      },
+      "default": true
+    }
+  ]
+}

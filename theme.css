@@ -1,0 +1,316 @@
+/*
+ * 嘉靖批奏折 · Jiajing Vermilion
+ * 正文如墨书奏本，底纹取宣纸或竹简；创建与归档（主按钮）施以朱砂，作朱批。
+ * Options: --paper (select), --glass-opacity (slider), --content-font (font),
+ * seal-done (toggle).
+ */
+
+/* ---------- 昼：宣纸奏本 ---------- */
+.theme-light {
+  --jj-fiber: url(caozhi.svg);
+  --jj-fiber-size: 480px 480px;
+  --jj-sheet: url(caozhi.svg) 0 0 / 480px 480px repeat;
+  --jj-gold: url(sajin.svg) 0 0 / 480px 480px repeat;
+
+
+  --app-shell: #e4d5b4;
+  --page-canvas: #f5edda;
+  --surface: #f8f1e1;
+  --surface-foreground: #2a2018;
+  --surface-raised: #fbf6ea;
+  --surface-hover: #ecdfc3;
+  --surface-selected: #e6d6b4;
+  --surface-selected-foreground: #2a2018;
+  --surface-border: #d5c3a0;
+  --foreground: #2a2018;
+  --card-foreground: #2a2018;
+  --popover-foreground: #2a2018;
+  --muted: #ede2c8;
+  --muted-foreground: #64523d;
+  --faint-foreground: #7a6650;
+  --accent: #eadcbd;
+  --accent-foreground: #2a2018;
+  --border: #ddcdac;
+  --input: #ccb994;
+  --ring: #c0604a;
+
+  --sidebar: #ebdfc4;
+  --sidebar-foreground: #2a2018;
+  --sidebar-primary: #a8321f;
+  --sidebar-primary-foreground: #fbf4e4;
+  --sidebar-accent: #dccaa3;
+  --sidebar-accent-foreground: #2a2018;
+  --sidebar-border: #d5c3a0;
+  --sidebar-ring: #c0604a;
+  --rail-item-color: #5a4836;
+
+  /* 朱批 */
+  --primary: #a8321f;
+  --primary-foreground: #fbf4e4;
+  --button-primary: #a8321f;
+  --button-primary-foreground: #fbf4e4;
+  --button-primary-border: #8c2616;
+  --brand: #9a2b1a;
+  --brand-foreground: #fbf4e4;
+  --switch-checked-background: #a8321f;
+  --checkbox-color: #a8321f;
+
+  --secondary: #eadcbd;
+  --secondary-foreground: #2a2018;
+  --destructive: #8e1c12;
+  --success: #3f6b3a;
+  --warning: #a8741a;
+  --info: #2f5470;
+
+  --tooltip: #2a2018;
+  --tooltip-foreground: #f5edda;
+
+  --surface-shadow: 0 1px 2px rgb(90 60 20 / 0.08), 0 1px 1px rgb(90 60 20 / 0.05);
+  --menu-shadow: 0 8px 24px rgb(90 60 20 / 0.14), 0 2px 6px rgb(90 60 20 / 0.08);
+  --floating-shadow: 0 16px 40px rgb(90 60 20 / 0.2), 0 3px 10px rgb(90 60 20 / 0.1);
+
+  --mention-color: #9a2b1a;
+  --link-decoration-color: color-mix(in srgb, #9a2b1a 40%, transparent);
+  --highlight-background: color-mix(in srgb, #d0583c 22%, transparent);
+  --blockquote-border-color: #a8321f;
+  --blockquote-color: #64523d;
+  --blockquote-style: normal;
+  --list-marker-color: #a8321f;
+  --code-block-background: #ece0c4;
+}
+
+/* ---------- 夜：烛下批阅 ---------- */
+.theme-dark {
+  --jj-fiber: url(caozhi-dark.svg);
+  --jj-fiber-size: 480px 480px;
+  --jj-sheet: url(caozhi-dark.svg) 0 0 / 480px 480px repeat;
+  --jj-gold: url(sajin-dark.svg) 0 0 / 480px 480px repeat;
+
+
+  --app-shell: #15110c;
+  --page-canvas: #1e1913;
+  --surface: #252019;
+  --surface-foreground: #ede1c7;
+  --surface-raised: #2b241c;
+  --surface-hover: #332b21;
+  --surface-selected: #3b3226;
+  --surface-selected-foreground: #ede1c7;
+  --surface-border: #43392c;
+  --foreground: #ede1c7;
+  --card-foreground: #ede1c7;
+  --popover-foreground: #ede1c7;
+  --muted: #2c251c;
+  --muted-foreground: #b5a386;
+  --faint-foreground: #8c7c63;
+  --accent: #372e23;
+  --accent-foreground: #ede1c7;
+  --border: #3a3127;
+  --input: #504333;
+  --ring: #c8604a;
+
+  --sidebar: #1a1510;
+  --sidebar-foreground: #ede1c7;
+  --sidebar-primary: #b03a24;
+  --sidebar-primary-foreground: #fbf4e4;
+  --sidebar-accent: #3a3125;
+  --sidebar-accent-foreground: #ede1c7;
+  --sidebar-border: #33291f;
+  --sidebar-ring: #c8604a;
+  --rail-item-color: #c2b190;
+
+  --primary: #e8907a;
+  --primary-foreground: #1e1913;
+  --button-primary: #b03a24;
+  --button-primary-foreground: #fbf4e4;
+  --button-primary-border: #c9533a;
+  --brand: #e8907a;
+  --brand-foreground: #1e1913;
+  --switch-checked-background: #b03a24;
+  --switch-checked-thumb: #fbf4e4;
+  --checkbox-color: #c9533a;
+
+  --secondary: #332b21;
+  --secondary-foreground: #ede1c7;
+  --destructive: #e06a55;
+  --success: #8fb27f;
+  --warning: #d6a64a;
+  --info: #8fb0c8;
+
+  --tooltip: #0f0c08;
+  --tooltip-foreground: #ede1c7;
+
+  --mention-color: #e8907a;
+  --link-decoration-color: color-mix(in srgb, #e8907a 40%, transparent);
+  --highlight-background: color-mix(in srgb, #c9533a 30%, transparent);
+  --blockquote-border-color: #c9533a;
+  --blockquote-color: #b5a386;
+  --blockquote-style: normal;
+  --list-marker-color: #e8907a;
+  --code-block-background: #2a231a;
+}
+
+/* ---------- 共用：墨书与玉轴 ---------- */
+.theme-light,
+.theme-dark {
+  --font-content-latin: var(--content-font);
+  --content-leading-cjk: 1.9;
+  --radius: 0.25rem;
+  --button-radius: 0.1875rem;
+  --button-radius-sm: 0.125rem;
+  --card-radius: 0.25rem;
+  --page-radius: 0.375rem;
+  --label-radius: 0.125rem;
+  --h1-weight: 700;
+  --h2-weight: 700;
+  --h1-letter-spacing: 0.04em;
+  --h2-letter-spacing: 0.03em;
+}
+
+/* ---------- 底纹选项 ----------
+ * 草纸（默认）：柔和纸纹上撒彩色金箔（金、赤金、铜、银、绿金）；宣纸：细纸纤维；竹简：竹片编绳，上覆一层纸色（--texture-veil 控制浓淡）。 */
+:root.theme-light[data-theme-option-paper="xuan"] {
+  --jj-gold: none;
+  --jj-fiber: url(xuan.svg);
+  --jj-fiber-size: 320px 320px;
+  --jj-sheet: url(xuan.svg) 0 0 / 320px 320px repeat;
+}
+
+:root.theme-dark[data-theme-option-paper="xuan"] {
+  --jj-gold: none;
+  --jj-fiber: url(xuan-dark.svg);
+  --jj-fiber-size: 320px 320px;
+  --jj-sheet: url(xuan-dark.svg) 0 0 / 320px 320px repeat;
+}
+
+:root.theme-light[data-theme-option-paper="bamboo"],
+:root.theme-dark[data-theme-option-paper="bamboo"] {
+  --jj-gold: none;
+  --jj-veil: color-mix(in srgb, var(--page-canvas) var(--texture-veil), transparent);
+  --jj-sheet: linear-gradient(var(--jj-veil), var(--jj-veil)), url(bamboo.svg) 0 0 / 56px 720px repeat;
+}
+
+:root.theme-light[data-theme-option-paper="plain"],
+:root.theme-dark[data-theme-option-paper="plain"] {
+  --jj-gold: none;
+  --jj-sheet: none;
+  --jj-fiber: none;
+}
+
+/* 文本区：页面、issue 详情、聊天窗铺纸纹并撒金 */
+.theme-light :is([data-mc="page"], [data-mc="issue-detail"], [data-mc="chat-window"]),
+.theme-dark :is([data-mc="page"], [data-mc="issue-detail"], [data-mc="chat-window"]) {
+  background: var(--jj-gold), var(--jj-sheet), var(--page-canvas);
+}
+
+/* 评论、输入框、看板卡片铺纸纤维 */
+.theme-light :is([data-mc="comment"], [data-mc="comment-composer"], [data-mc="chat-input"], [data-mc="board-card"]),
+.theme-dark :is([data-mc="comment"], [data-mc="comment-composer"], [data-mc="chat-input"], [data-mc="board-card"]) {
+  background-image: var(--jj-fiber);
+  background-size: var(--jj-fiber-size);
+}
+
+/* ---------- 朱批：创建与归档 ----------
+ * 新建 issue 的提交、收件箱「归档」都是主按钮（data-variant="default"），
+ * 统一以朱砂底、楷书、印泥边呈现。 */
+[data-slot="button"][data-variant="default"],
+[data-slot="button"][data-variant="brand"] {
+  font-family: var(--content-font);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  background-image: linear-gradient(170deg, rgb(255 255 255 / 0.1), rgb(0 0 0 / 0.12));
+  box-shadow: inset 0 0 0 1px rgb(255 235 210 / 0.18), 0 1px 0 rgb(90 20 10 / 0.25);
+}
+
+[data-slot="button"][data-variant="default"]:hover,
+[data-slot="button"][data-variant="brand"]:hover {
+  background-image: linear-gradient(170deg, rgb(0 0 0 / 0.04), rgb(0 0 0 / 0.2));
+}
+
+/* 侧边栏「新建」笔形按钮点朱 */
+.theme-light [data-action="new-issue"] {
+  color: #a8321f;
+}
+
+.theme-dark [data-action="new-issue"] {
+  color: #e8907a;
+}
+
+/* 已完成：朱印 */
+:root[data-theme-option-seal-done].theme-light {
+  --status-done: #a8321f;
+}
+
+:root[data-theme-option-seal-done].theme-dark {
+  --status-done: #e06a55;
+}
+
+/* 引用如批注小字 */
+.theme-light [data-mc="content"] blockquote,
+.theme-dark [data-mc="content"] blockquote {
+  color: var(--blockquote-color);
+}
+
+/* ---------- 归档：朱文印章 ----------
+ * 收件箱的「归档」按钮做成一方朱印。应用没有为它单独提供 anchor，
+ * 这里按按钮的无障碍名称（英 / 简 / 繁）匹配，界面语言为其他语种时不生效。 */
+[data-slot="button"][data-variant="default"]:is([aria-label="Archive"], [aria-label="归档"], [aria-label="歸檔"]) {
+  border-radius: 0.125rem;
+  background-color: var(--button-primary);
+  background-image: none;
+  color: var(--button-primary-foreground);
+  box-shadow: inset 0 0 0 2px var(--button-primary), inset 0 0 0 3px var(--button-primary-foreground), 0 1px 0 rgb(90 20 10 / 0.3);
+  transform: rotate(-2deg);
+  letter-spacing: 0.2em;
+}
+
+[data-slot="button"][data-variant="default"]:is([aria-label="Archive"], [aria-label="归档"], [aria-label="歸檔"]):active {
+  transform: rotate(-2deg) scale(0.94);
+}
+
+/* ---------- 归档后：屏幕中央盖「朕已阅」 ----------
+ * 归档成功会弹出带「撤销」的成功提示；提示出现时，在屏幕中央盖一方朱印，约 1.8 秒后淡去。
+ * 收件箱的「稍后提醒」用的是同一种提示，也会盖印。 */
+@keyframes jj-seal {
+  0% { opacity: 0; transform: translate(-50%, -50%) rotate(-8deg) scale(1.8); }
+  14% { opacity: 1; transform: translate(-50%, -50%) rotate(-8deg) scale(0.94); }
+  22% { transform: translate(-50%, -50%) rotate(-8deg) scale(1); }
+  78% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -50%) rotate(-8deg) scale(1); }
+}
+
+.theme-light [data-mc="toaster"]:has(li[data-type="success"] [data-button])::before,
+.theme-dark [data-mc="toaster"]:has(li[data-type="success"] [data-button])::before {
+  content: "朕已阅";
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 2147483000;
+  padding: 0.35em 0.5em;
+  border: 0.12em solid #b8321f;
+  border-radius: 0.1em;
+  box-shadow: inset 0 0 0 0.05em rgb(255 240 220 / 0.9), inset 0 0 0 0.1em #b8321f;
+  background: rgb(184 50 31 / 0.08);
+  color: #b8321f;
+  font-family: var(--content-font);
+  font-size: 5rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  animation: jj-seal 1.8s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-light [data-mc="toaster"]:has(li[data-type="success"] [data-button])::before,
+  .theme-dark [data-mc="toaster"]:has(li[data-type="success"] [data-button])::before {
+    animation-name: jj-seal-fade;
+  }
+}
+
+@keyframes jj-seal-fade {
+  0% { opacity: 0; transform: translate(-50%, -50%) rotate(-8deg); }
+  15%, 78% { opacity: 1; transform: translate(-50%, -50%) rotate(-8deg); }
+  100% { opacity: 0; transform: translate(-50%, -50%) rotate(-8deg); }
+}
