@@ -303,6 +303,42 @@
   transition: opacity 0.06s linear, transform 0.14s cubic-bezier(0.3, 1.6, 0.6, 1);
 }
 
+/* ---------- 快捷键归档：成功提示出现时补盖 ----------
+ * 键盘快捷键不会让按钮进入按下状态，主题读不到按键，只能等归档成功后弹出的
+ * 「已归档 · 撤销」提示。每条提示是新元素，印章随它重新播放，连续归档也每次都盖。
+ * 印章挂在提示的标题上（提示本身带 transform，fixed 以提示为参照），
+ * 按提示固定在右下 24px 的位置反推到屏幕中央。
+ * 鼠标归档时按下那一刻已经盖过，这里只是在同一位置原样续上，看起来是一方印。 */
+@keyframes jj-seal-confirm {
+  0% { opacity: 0; transform: translate(50%, 50%) rotate(-8deg) scale(1.08); }
+  6% { opacity: 1; transform: translate(50%, 50%) rotate(-8deg) scale(1); }
+  75% { opacity: 1; transform: translate(50%, 50%) rotate(-8deg) scale(1); }
+  100% { opacity: 0; transform: translate(50%, 50%) rotate(-8deg) scale(1); }
+}
+
+:root[data-theme-option-shortcut-seal] [data-mc="toaster"] li[data-type="success"][data-front="true"][data-mounted="true"]:has([data-button]) [data-title]::after {
+  content: "朕已阅";
+  position: fixed;
+  right: calc(50vw - 24px);
+  bottom: calc(50vh - 24px);
+  z-index: 2147483000;
+  padding: 0.35em 0.5em;
+  border: 0.12em solid #b8321f;
+  border-radius: 0.1em;
+  box-shadow: inset 0 0 0 0.05em rgb(255 240 220 / 0.9), inset 0 0 0 0.1em #b8321f;
+  background: rgb(184 50 31 / 0.08);
+  color: #b8321f;
+  font-family: var(--content-font);
+  font-size: 5rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  animation: jj-seal-confirm 1.9s linear 0.3s forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .theme-light body::after,
   .theme-dark body::after {
