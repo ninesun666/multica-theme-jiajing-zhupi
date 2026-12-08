@@ -320,7 +320,7 @@
 /* 印章以提示为定位参照；提示入场时会从下往上滑 0.4 秒，印章会跟着动。
  * 让这类提示原地淡入、不滑动，印章从第一帧起就钉在屏幕中央。 */
 :root[data-theme-option-shortcut-seal] [data-mc="toaster"] li[data-type="success"][data-mounted="false"]:has([data-button]) {
-  --y: translateY(0);
+  transform: none;
 }
 
 :root[data-theme-option-shortcut-seal] [data-mc="toaster"] li[data-type="success"][data-front="true"]:has([data-button]) [data-title]::after {
