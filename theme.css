@@ -267,19 +267,12 @@
   transform: rotate(-2deg) scale(0.94);
 }
 
-/* ---------- 归档后：屏幕中央盖「朕已阅」 ----------
- * 归档成功会弹出带「撤销」的成功提示；提示出现时，在屏幕中央盖一方朱印，约 1.8 秒后淡去。
- * 收件箱的「稍后提醒」用的是同一种提示，也会盖印。 */
-@keyframes jj-seal {
-  0% { opacity: 0; transform: translate(-50%, -50%) rotate(-8deg) scale(1.8); }
-  14% { opacity: 1; transform: translate(-50%, -50%) rotate(-8deg) scale(0.94); }
-  22% { transform: translate(-50%, -50%) rotate(-8deg) scale(1); }
-  78% { opacity: 1; }
-  100% { opacity: 0; transform: translate(-50%, -50%) rotate(-8deg) scale(1); }
-}
-
-.theme-light [data-mc="toaster"]:has(li[data-type="success"] [data-button])::before,
-.theme-dark [data-mc="toaster"]:has(li[data-type="success"] [data-button])::before {
+/* ---------- 按下归档：屏幕中央盖「朕已阅」 ----------
+ * 鼠标一按下归档按钮（:active，早于点击生效）印章就落下；松手后停留约 1.4 秒再淡去。
+ * 印章画在 body 上而不是按钮上，所以归档后按钮被移除也不影响印章。
+ * 覆盖：打开的通知上的「归档」、列表行悬停的归档图标、「取消订阅并归档」。 */
+.theme-light body::after,
+.theme-dark body::after {
   content: "朕已阅";
   position: fixed;
   top: 50%;
@@ -299,18 +292,20 @@
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
-  animation: jj-seal 1.8s ease-out forwards;
+  transform: translate(-50%, -50%) rotate(-8deg) scale(1.7);
+  transition: opacity 0.45s ease-in 1.4s, transform 0s linear 1.85s;
+}
+
+.theme-light body:has(button:is([aria-label="Archive"], [aria-label="归档"], [aria-label="歸檔"], [aria-label="Unsubscribe & archive"], [aria-label="取消订阅并归档"], [aria-label="取消訂閱並歸檔"]):active)::after,
+.theme-dark body:has(button:is([aria-label="Archive"], [aria-label="归档"], [aria-label="歸檔"], [aria-label="Unsubscribe & archive"], [aria-label="取消订阅并归档"], [aria-label="取消訂閱並歸檔"]):active)::after {
+  opacity: 1;
+  transform: translate(-50%, -50%) rotate(-8deg) scale(1);
+  transition: opacity 0.06s linear, transform 0.14s cubic-bezier(0.3, 1.6, 0.6, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .theme-light [data-mc="toaster"]:has(li[data-type="success"] [data-button])::before,
-  .theme-dark [data-mc="toaster"]:has(li[data-type="success"] [data-button])::before {
-    animation-name: jj-seal-fade;
+  .theme-light body::after,
+  .theme-dark body::after {
+    transform: translate(-50%, -50%) rotate(-8deg);
   }
-}
-
-@keyframes jj-seal-fade {
-  0% { opacity: 0; transform: translate(-50%, -50%) rotate(-8deg); }
-  15%, 78% { opacity: 1; transform: translate(-50%, -50%) rotate(-8deg); }
-  100% { opacity: 0; transform: translate(-50%, -50%) rotate(-8deg); }
 }

@@ -12,7 +12,7 @@ Light and dark modes. Options under Settings → Appearance → Theme options: t
 ## Notes
 
 - The seal-stamp Archive button matches the button by its accessible name (English, 简体, 繁體 UI only).
-- The 朕已阅 stamp shows whenever an undoable success toast appears, so it also shows after snoozing an Inbox item.
+- The 朕已阅 stamp lands the moment an Archive button is pressed (mouse or touch), before the archive goes through. Archiving by keyboard shortcut shows no stamp.
 - The theme API is in beta; these two effects use markup outside the public anchors and may stop working after an app update.
 
 ## License
