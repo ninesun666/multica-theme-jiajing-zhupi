@@ -310,13 +310,20 @@
  * 按提示固定在右下 24px 的位置反推到屏幕中央。
  * 鼠标归档时按下那一刻已经盖过，这里只是在同一位置原样续上，看起来是一方印。 */
 @keyframes jj-seal-confirm {
-  0% { opacity: 0; transform: translate(50%, 50%) rotate(-8deg) scale(1.08); }
-  6% { opacity: 1; transform: translate(50%, 50%) rotate(-8deg) scale(1); }
+  0% { opacity: 1; transform: translate(50%, 50%) rotate(-8deg) scale(1.7); }
+  8% { opacity: 1; transform: translate(50%, 50%) rotate(-8deg) scale(0.94); }
+  12% { transform: translate(50%, 50%) rotate(-8deg) scale(1); }
   75% { opacity: 1; transform: translate(50%, 50%) rotate(-8deg) scale(1); }
   100% { opacity: 0; transform: translate(50%, 50%) rotate(-8deg) scale(1); }
 }
 
-:root[data-theme-option-shortcut-seal] [data-mc="toaster"] li[data-type="success"][data-front="true"][data-mounted="true"]:has([data-button]) [data-title]::after {
+/* 印章以提示为定位参照；提示入场时会从下往上滑 0.4 秒，印章会跟着动。
+ * 让这类提示原地淡入、不滑动，印章从第一帧起就钉在屏幕中央。 */
+:root[data-theme-option-shortcut-seal] [data-mc="toaster"] li[data-type="success"][data-mounted="false"]:has([data-button]) {
+  --y: translateY(0);
+}
+
+:root[data-theme-option-shortcut-seal] [data-mc="toaster"] li[data-type="success"][data-front="true"]:has([data-button]) [data-title]::after {
   content: "朕已阅";
   position: fixed;
   right: calc(50vw - 24px);
@@ -336,7 +343,7 @@
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
-  animation: jj-seal-confirm 1.9s linear 0.3s forwards;
+  animation: jj-seal-confirm 1.8s linear forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
